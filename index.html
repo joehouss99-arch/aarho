@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arho — Shop Local & International Dealers</title>
+  <meta name="description" content="Shop trusted local and international dealers on Arho with delivery coordination and buyer protection on every order.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ─── CSS Reset & Variables ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange:       #F57C00;
+      --orange-dark:  #E65100;
+      --orange-mid:   #FF9800;
+      --orange-soft:  #FFF3E0;
+      --blue:         #1565C0;
+      --blue-soft:    #E3F2FD;
+      --green:        #2E7D32;
+      --green-soft:   #E8F5E9;
+      --red:          #C62828;
+      --red-soft:     #FFEBEE;
+      --yellow:       #F9A825;
+      --page:         #F5F5F5;
+      --soft:         #FAFAFA;
+      --border:       #E0E0E0;
+      --text:         #1A1A1A;
+      --text-light:   #757575;
+      --shadow:       0 2px 8px rgba(0,0,0,.08);
+      --shadow-lg:    0 8px 32px rgba(0,0,0,.12);
+      --r-sm:         6px;
+      --r-md:         10px;
+      --r-lg:         16px;
+      --r-xl:         24px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--page);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    input, select { font-family: inherit; font-size: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ─── Layout Helpers ────────────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .section    { padding: 32px 0; }
+    .panel      { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); }
+    .muted      { color: var(--text-light); }
+    .hide       { display: none !important; }
+
+    /* ─── Buttons ───────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 10px 22px;
+      border-radius: var(--r-md); font-weight: 700; font-size: .9rem;
+      cursor: pointer; transition: opacity .15s, transform .1s;
+      border: 2px solid transparent; text-decoration: none;
+    }
+    .btn:hover { opacity: .88; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary  { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .btn-outline  { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-sm       { padding: 6px 14px; font-size: .82rem; min-height: 34px; }
+    .btn-danger   { background: var(--red); color: #fff; }
+
+    /* ─── Status chips ──────────────────────────────────────────────────── */
+    .chip {
+      display: inline-block; padding: 2px 10px; border-radius: 20px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .03em;
+    }
+    .chip-pending   { background: #EEE;        color: #555; }
+    .chip-confirmed { background: var(--blue-soft);  color: var(--blue); }
+    .chip-dispatch  { background: #FFF8E1;     color: #F57F17; }
+    .chip-delivered { background: var(--green-soft); color: var(--green); }
+    .chip-cancelled { background: var(--red-soft);   color: var(--red); }
+
+    /* ─── Stars ─────────────────────────────────────────────────────────── */
+    .stars { color: var(--yellow); font-size: .85rem; letter-spacing: 1px; }
+
+    /* ─── Header / Nav ──────────────────────────────────────────────────── */
+    #site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--orange-dark);
+      border-bottom: 2px solid var(--orange);
+      box-shadow: 0 2px 10px rgba(0,0,0,.18);
+    }
+    .header-inner {
+      display: flex; align-items: center; gap: 12px;
+      height: 60px; padding: 0 20px; max-width: 1180px; margin: 0 auto;
+    }
+    .logo {
+      font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem;
+      color: #fff; letter-spacing: -.03em; display: flex; align-items: center; gap: 4px;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 30px; height: 30px; background: #fff; border-radius: 6px;
+      display: grid; place-items: center;
+      font-size: 1rem; color: var(--orange-dark); font-weight: 900;
+    }
+    .search-bar {
+      flex: 1; max-width: 600px; display: flex; height: 38px;
+    }
+    .search-bar input {
+      flex: 1; padding: 0 14px; border: none; border-radius: var(--r-sm) 0 0 var(--r-sm);
+      font-size: .9rem; outline: none;
+    }
+    .search-bar button {
+      padding: 0 16px; background: var(--orange-mid); color: #fff;
+      border-radius: 0 var(--r-sm) var(--r-sm) 0; font-weight: 700; font-size: .88rem;
+    }
+    .search-bar button:hover { background: var(--orange); }
+    .header-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1px; padding: 6px 10px; border-radius: var(--r-sm);
+      color: rgba(255,255,255,.9); font-size: .68rem; font-weight: 700;
+      cursor: pointer; transition: background .15s; position: relative;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,.12); }
+    .nav-btn .icon { font-size: 1.25rem; }
+    .cart-badge {
+      position: absolute; top: 4px; right: 6px;
+      background: var(--yellow); color: #fff; width: 16px; height: 16px;
+      border-radius: 50%; font-size: .6rem; font-weight: 900;
+      display: grid; place-items: center;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────────────── */
+    #site-footer {
+      background: var(--text); color: rgba(255,255,255,.7);
+      margin-top: auto; padding: 36px 0 24px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 28px; margin-bottom: 28px;
+    }
+    .footer-col h4 {
+      color: #fff; font-size: .85rem; font-weight: 800;
+      margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .footer-col a {
+      display: block; font-size: .82rem; color: rgba(255,255,255,.65);
+      margin-bottom: 6px; transition: color .15s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 18px; font-size: .78rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .footer-logo { font-family: 'Sora', sans-serif; font-weight: 900; color: #fff; font-size: 1.1rem; }
+
+    /* ─── PAGE: HOME ────────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 55%, var(--orange-mid) 100%);
+      padding: 40px 0 36px; color: #fff;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media(min-width:780px){ .hero-grid { grid-template-columns: 1fr 380px; align-items: center; } }
+    .accent-badge {
+      display: inline-block; background: rgba(255,255,255,.18); color: #fff;
+      padding: 4px 12px; border-radius: 20px; font-size: .78rem; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-main h1 {
+      font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 800; line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero-main p { font-size: .95rem; color: rgba(255,255,255,.85); margin-bottom: 22px; max-width: 480px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-actions .btn-primary { background: #fff; color: var(--orange-dark); border-color: #fff; }
+    .hero-actions .btn-outline  { color: #fff; border-color: rgba(255,255,255,.55); }
+    .hero-side { display: grid; gap: 12px; }
+    .promo-card {
+      padding: 20px; border-radius: var(--r-lg); display: block;
+      transition: transform .2s; cursor: pointer;
+    }
+    .promo-card:hover { transform: translateY(-3px); }
+    .promo-card.pharmacy { background: rgba(255,255,255,.15); backdrop-filter: blur(4px); }
+    .promo-card.grocery  { background: rgba(255,255,255,.1);  backdrop-filter: blur(4px); }
+    .promo-card h2 { font-size: .95rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .promo-card p  { font-size: .78rem; color: rgba(255,255,255,.78); }
+
+    .trust-bar {
+      background: #fff; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap;
+    }
+    .trust-item {
+      flex: 1; min-width: 150px; display: flex; align-items: center;
+      gap: 10px; padding: 14px 20px; border-right: 1px solid var(--border);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item .ti-icon { font-size: 1.4rem; }
+    .trust-item strong { font-size: .85rem; display: block; }
+    .trust-item span   { font-size: .78rem; color: var(--text-light); }
+
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+    .section-kicker { font-size: .78rem; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+    .section-title  { font-family: 'Sora', sans-serif; font-size: 1.4rem; font-weight: 800; }
+    .section-copy   { font-size: .88rem; color: var(--text-light); margin-top: 4px; }
+    .link-arrow     { font-size: .85rem; font-weight: 700; color: var(--blue); white-space: nowrap; }
+
+    .cat-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-strip::-webkit-scrollbar { height: 4px; }
+    .cat-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .cat-card {
+      flex: 0 0 auto; width: 110px; display: flex; flex-direction: column;
+      align-items: center; gap: 8px; padding: 16px 12px; text-align: center;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      cursor: pointer; transition: box-shadow .15s, transform .15s;
+    }
+    .cat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .cat-card .cat-icon { font-size: 1.8rem; }
+    .cat-card span { font-size: .78rem; font-weight: 700; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 14px; }
+    .product-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      overflow: hidden; cursor: pointer; transition: box-shadow .15s, transform .15s;
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .product-img {
+      height: 160px; background: var(--soft);
+      display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+      position: relative;
+    }
+    .discount-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: var(--red); color: #fff;
+      font-size: .68rem; font-weight: 900; padding: 2px 8px; border-radius: 4px;
+    }
+    .product-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .product-name { font-size: .88rem; font-weight: 700; line-height: 1.3; }
+    .product-dealer { font-size: .75rem; color: var(--text-light); }
+    .product-price { font-size: 1rem; font-weight: 900; color: var(--orange-dark); margin-top: auto; }
+    .product-price-orig { font-size: .78rem; color: var(--text-light); text-decoration: line-through; }
+    .product-footer { padding: 0 12px 12px; }
+    .product-footer .btn { width: 100%; justify-content: center; font-size: .8rem; min-height: 34px; }
+
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; }
+    .shop-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 20px; display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 8px; cursor: pointer;
+      transition: box-shadow .15s, transform .15s;
+    }
+    .shop-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .shop-icon { font-size: 2.4rem; }
+    .shop-name { font-weight: 800; font-size: .95rem; }
+    .shop-meta { font-size: .78rem; color: var(--text-light); }
+
+    .app-cta {
+      background: linear-gradient(135deg, var(--text) 0%, #37474F 100%);
+      border-radius: var(--r-xl); padding: 36px; color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .app-cta h2 { font-family: 'Sora', sans-serif; font-size: 1.5rem; margin-bottom: 8px; }
+    .app-cta p  { font-size: .9rem; color: rgba(255,255,255,.75); max-width: 420px; }
+    .app-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+    .store-badge {
+      padding: 10px 18px; background: rgba(255,255,255,.1);
+      border: 1.5px solid rgba(255,255,255,.3);
+      border-radius: var(--r-md); font-size: .88rem; font-weight: 700;
+    }
+
+    /* ─── PAGE: CATEGORY ────────────────────────────────────────────────── */
+    .listing-layout {
+      display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start;
+    }
+    @media(max-width:700px){ .listing-layout { grid-template-columns: 1fr; } .filter-panel-wrap { display: none; } }
+    .filter-panel { padding: 16px; }
+    .filter-group { margin-bottom: 20px; }
+    .filter-group h3 { font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-light); margin-bottom: 10px; }
+    .filter-group label { display: flex; align-items: center; gap: 8px; font-size: .85rem; margin-bottom: 6px; cursor: pointer; }
+    .filter-group input[type=checkbox] { accent-color: var(--orange); }
+    .range-row { display: flex; gap: 8px; align-items: center; }
+    .range-row input { width: 80px; padding: 6px 8px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: .83rem; }
+    .listing-toolbar {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .listing-toolbar select {
+      min-height: 36px; border: 1.5px solid var(--border); border-radius: var(--r-sm);
+      padding: 0 10px; background: #fff; font-weight: 700; font-size: .88rem;
+    }
+    .pagination { display: flex; gap: 6px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+    .page-btn {
+      min-width: 36px; height: 36px; border: 1.5px solid var(--border);
+      border-radius: var(--r-sm); font-weight: 700; font-size: .85rem;
+      background: #fff; cursor: pointer; transition: all .15s;
+      display: grid; place-items: center;
+    }
+    .page-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .page-btn:hover:not(.active) { border-color: var(--orange); color: var(--orange); }
+
+    /* ─── PAGE: PRODUCT ─────────────────────────────────────────────────── */
+    .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    @media(max-width:680px){ .product-layout { grid-template-columns: 1fr; } }
+    .product-gallery { position: sticky; top: 80px; }
+    .gallery-main {
+      background: var(--soft); border: 1px solid var(--border); border-radius: var(--r-lg);
+      height: 340px; display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; overflow: hidden;
+    }
+    .gallery-thumbs { display: flex; gap: 8px; margin-top: 10px; }
+    .gallery-thumb {
+      width: 60px; height: 60px; border: 2px solid var(--border); border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+      cursor: pointer; transition: border-color .15s;
+    }
+    .gallery-thumb.active { border-color: var(--orange); }
+    .product-info { padding: 4px 0; }
+    .product-info h1 { font-family: 'Sora', sans-serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+    .product-dealer-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+      background: var(--blue-soft); border-radius: 20px; font-size: .78rem; font-weight: 700; color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+    .price-main { font-size: 1.8rem; font-weight: 900; color: var(--orange-dark); }
+    .price-orig { font-size: 1rem; color: var(--text-light); text-decoration: line-through; }
+    .price-save { font-size: .85rem; font-weight: 700; color: var(--green); }
+    .variant-row { margin-bottom: 14px; }
+    .variant-row label { font-size: .82rem; font-weight: 700; color: var(--text-light); margin-bottom: 6px; display: block; }
+    .variant-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .variant-chip {
+      padding: 5px 14px; border: 2px solid var(--border); border-radius: var(--r-sm);
+      font-size: .82rem; font-weight: 700; cursor: pointer; transition: all .15s;
+    }
+    .variant-chip.active, .variant-chip:hover { border-color: var(--orange); color: var(--orange); }
+    .qty-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .qty-row label { font-size: .82rem; font-weight: 700; color: var(--text-light); }
+    .qty-control { display: flex; align-items: center; border: 2px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+    .qty-btn {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      font-size: 1.1rem; font-weight: 700; background: var(--soft); border: none;
+      cursor: pointer; transition: background .15s;
+    }
+    .qty-btn:hover { background: var(--border); }
+    .qty-val { width: 48px; text-align: center; font-weight: 800; border-left: 1.5px solid var(--border); border-right: 1.5px solid var(--border); padding: 0 4px; height: 36px; display: grid; place-items: center; }
+    .add-to-cart-btn { width: 100%; min-height: 48px; font-size: 1rem; border-radius: var(--r-md); margin-bottom: 10px; }
+    .buy-now-btn { width: 100%; min-height: 44px; font-size: .95rem; border-radius: var(--r-md); background: #fff; color: var(--orange-dark); border: 2px solid var(--orange); }
+    .product-desc { font-size: .9rem; color: var(--text-light); line-height: 1.7; margin: 16px 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+    .info-card { padding: 20px; }
+    .info-card h3 { font-size: .9rem; font-weight: 800; margin-bottom: 6px; }
+    .info-card p  { font-size: .82rem; color: var(--text-light); }
+
+    /* ─── PAGE: CART ────────────────────────────────────────────────────── */
+    .cart-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+    @media(max-width:720px){ .cart-layout { grid-template-columns: 1fr; } }
+    .cart-item {
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-thumb {
+      width: 72px; height: 72px; background: var(--soft); border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+      flex-shrink: 0; border: 1px solid var(--border);
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 700; font-size: .9rem; margin-bottom: 3px; }
+    .cart-item-dealer { font-size: .75rem; color: var(--text-light); margin-bottom: 8px; }
+    .cart-item-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cart-item-price { font-size: .95rem; font-weight: 800; color: var(--orange-dark); white-space: nowrap; margin-left: auto; }
+    .remove-btn { font-size: .8rem; color: var(--red); font-weight: 700; cursor: pointer; border: none; background: none; }
+    .remove-btn:hover { text-decoration: underline; }
+    .summary-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; }
+    .summary-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: .88rem; }
+    .summary-total { font-size: 1rem; font-weight: 900; border-top: 1.5px solid var(--border); margin-top: 8px; padding-top: 8px; }
+    .summary-actions { display: flex; flex-direction: column; gap: 8px; }
+    .summary-actions .btn { width: 100%; justify-content: center; }
+
+    /* ─── PAGE: CHECKOUT ────────────────────────────────────────────────── */
+    .checkout-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+    @media(max-width:780px){ .checkout-layout { grid-template-columns: 1fr; } }
+    .checkout-header {
+      background: var(--orange-dark); color: #fff;
+      padding: 14px 0; border-bottom: 2px solid var(--orange);
+    }
+    .checkout-header-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .checkout-header h1 { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 800; }
+    .checkout-secure { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: rgba(255,255,255,.8); }
+    .co-section {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .co-section-head {
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .co-step { width: 28px; height: 28px; background: var(--orange); color: #fff; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: .85rem; flex-shrink: 0; }
+    .co-section-head h2 { font-size: 1rem; font-weight: 800; }
+    .co-section-body { padding: 20px; }
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: 5px; }
+    .form-field input, .form-field select {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--r-sm);
+      font-size: .9rem; outline: none; transition: border-color .15s;
+    }
+    .form-field input:focus, .form-field select:focus { border-color: var(--orange); }
+    .form-field .hint { font-size: .75rem; color: var(--text-light); margin-top: 4px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media(max-width:480px){ .field-row { grid-template-columns: 1fr; } }
+    .pay-option {
+      border: 2px solid var(--border); border-radius: var(--r-md); margin-bottom: 10px;
+      overflow: hidden; cursor: pointer; transition: border-color .15s;
+    }
+    .pay-option.active { border-color: var(--orange); }
+    .pay-option-top {
+      padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .pay-option-top input[type=radio] { accent-color: var(--orange); width: 16px; height: 16px; }
+    .pay-label strong { display: block; font-size: .9rem; }
+    .pay-label span { font-size: .78rem; color: var(--text-light); }
+    .card-logos { display: flex; gap: 4px; margin-left: auto; }
+    .card-logo {
+      padding: 2px 6px; border-radius: 3px; font-size: .65rem; font-weight: 900;
+      border: 1.5px solid; text-transform: uppercase;
+    }
+    .card-logo.visa  { border-color: #1A1F71; color: #1A1F71; }
+    .card-logo.mc    { border-color: #EB001B; color: #EB001B; }
+    .card-logo.amex  { border-color: #007BC1; color: #007BC1; }
+    .card-logo.evc   { border-color: var(--orange); color: var(--orange); }
+    .card-logo.waafi { border-color: var(--green); color: var(--green); }
+    .pay-option-body { padding: 0 16px 16px; border-top: 1px solid var(--border); }
+    .order-box { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; position: sticky; top: 80px; }
+    .order-box h3 { font-size: .95rem; font-weight: 800; margin-bottom: 12px; }
+    .order-total-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: .88rem; }
+    .order-grand { font-size: 1.05rem; font-weight: 900; border-top: 1.5px solid var(--border); margin-top: 8px; padding-top: 8px; }
+    .order-item-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); align-items: center; }
+    .order-item-row:last-child { border-bottom: none; }
+    .order-item-thumb { width: 44px; height: 44px; background: var(--soft); border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .order-item-info { flex: 1; }
+    .order-item-info strong { font-size: .82rem; display: block; }
+    .order-item-info span  { font-size: .75rem; color: var(--text-light); }
+    .order-item-price { font-size: .85rem; font-weight: 800; color: var(--orange-dark); }
+    .place-btn {
+      width: 100%; min-height: 48px; background: var(--orange); color: #fff;
+      border: none; border-radius: var(--r-md); font-size: 1rem; font-weight: 800;
+      cursor: pointer; transition: opacity .15s; margin-bottom: 10px;
+    }
+    .place-btn:hover { opacity: .9; }
+    .agree-text { font-size: .75rem; color: var(--text-light); text-align: center; line-height: 1.5; }
+    .agree-text a { color: var(--blue); }
+    .protection-line { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--green); font-weight: 700; margin-top: 12px; }
+    .form-error { color: var(--red); font-size: .82rem; min-height: 18px; margin-top: 4px; }
+
+    /* ─── PAGE: ORDERS ──────────────────────────────────────────────────── */
+    .order-card {
+      border: 1px solid var(--border); border-radius: var(--r-md);
+      overflow: hidden; background: #fff; margin-bottom: 12px;
+    }
+    .order-card-head {
+      padding: 12px 16px; background: var(--soft); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .order-card-head strong { font-size: .88rem; }
+    .order-card-body { padding: 14px 16px; }
+    .order-item-line { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .order-item-line:last-child { margin-bottom: 0; }
+    .oi-icon { font-size: 1.5rem; }
+    .oi-info strong { font-size: .85rem; display: block; }
+    .oi-info span   { font-size: .75rem; color: var(--text-light); }
+    .delivery-steps { display: flex; gap: 0; margin-top: 12px; }
+    .ds-step { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .ds-step::after {
+      content: ''; position: absolute; top: 12px; left: 50%;
+      width: 100%; height: 2px; background: var(--border);
+    }
+    .ds-step:last-child::after { display: none; }
+    .ds-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); background: #fff; z-index: 1; display: grid; place-items: center; font-size: .7rem; }
+    .ds-dot.done { background: var(--green); border-color: var(--green); color: #fff; }
+    .ds-dot.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .ds-label { font-size: .68rem; color: var(--text-light); margin-top: 5px; text-align: center; font-weight: 600; }
+
+    /* ─── PAGE: LOGIN ───────────────────────────────────────────────────── */
+    .login-page {
+      min-height: calc(100vh - 260px);
+      display: grid; place-items: center;
+      padding: 32px 16px;
+      background: linear-gradient(135deg, var(--orange-soft) 0%, var(--page) 60%);
+    }
+    .login-shell {
+      width: min(100%, 900px);
+      display: grid; border: 1px solid var(--border); border-radius: var(--r-lg);
+      overflow: hidden; box-shadow: var(--shadow-lg);
+    }
+    @media(min-width:700px){ .login-shell { grid-template-columns: 1fr 400px; } .login-banner { display: grid !important; } }
+    .login-banner {
+      display: none; padding: 40px 36px;
+      background: linear-gradient(135deg, var(--orange-dark), var(--orange), var(--orange-mid));
+      color: #fff; align-content: center; gap: 24px;
+    }
+    .login-banner h2 { font-family: 'Sora', sans-serif; font-size: 1.8rem; margin-bottom: 6px; }
+    .login-feature { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
+    .lf-icon { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; flex-shrink: 0; font-size: 1rem; }
+    .lf-text strong { display: block; font-size: .88rem; }
+    .lf-text span   { font-size: .8rem; color: rgba(255,255,255,.78); }
+    .auth-card { background: #fff; padding: 28px; }
+    .auth-tabs { display: flex; gap: 0; margin-bottom: 22px; border: 1.5px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+    .auth-tab { flex: 1; padding: 10px; text-align: center; font-weight: 700; font-size: .9rem; cursor: pointer; transition: all .15s; border: none; background: none; }
+    .auth-tab.active { background: var(--orange); color: #fff; }
+    .auth-tab-panel { display: none; }
+    .auth-tab-panel.active { display: block; }
+    .google-btn {
+      width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 700; font-size: .9rem; cursor: pointer; background: #fff; margin-bottom: 14px;
+      transition: box-shadow .15s;
+    }
+    .google-btn:hover { box-shadow: var(--shadow); }
+    .auth-divider { text-align: center; color: var(--text-light); font-size: .8rem; margin-bottom: 14px; position: relative; }
+    .auth-divider::before, .auth-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border); }
+    .auth-divider::before { left: 0; }
+    .auth-divider::after  { right: 0; }
+    .auth-form .form-field { margin-bottom: 12px; }
+    .auth-success { text-align: center; padding: 20px 0; }
+    .auth-success .big-icon { font-size: 3rem; margin-bottom: 10px; }
+
+    /* ─── Notifications / Toasts ────────────────────────────────────────── */
+    #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      padding: 12px 18px; background: var(--text); color: #fff; border-radius: var(--r-md);
+      font-size: .88rem; font-weight: 700; box-shadow: var(--shadow-lg);
+      animation: toastIn .25s ease; max-width: 280px;
+    }
+    .toast.success { background: var(--green); }
+    .toast.error   { background: var(--red); }
+    @keyframes toastIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* ─── Empty / Loading states ────────────────────────────────────────── */
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+    .empty-state .big-icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty-state h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .empty-state p  { font-size: .88rem; }
+
+    /* ─── Responsive tweaks ─────────────────────────────────────────────── */
+    @media(max-width:500px){ .header-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; } .search-bar { order: 3; max-width: 100%; width: 100%; } }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       HEADER (always visible)
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <header id="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#home" data-nav="home">
+        <div class="logo-mark">a</div>
+        arho
+      </a>
+      <div class="search-bar">
+        <input type="text" id="global-search" placeholder="Search products, dealers…" aria-label="Search products">
+        <button id="search-btn" aria-label="Search">🔍</button>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn" data-nav="home">
+          <span class="icon">🏠</span><span>Home</span>
+        </button>
+        <button class="nav-btn" data-nav="category">
+          <span class="icon">🛍</span><span>Shop</span>
+        </button>
+        <button class="nav-btn" data-nav="orders">
+          <span class="icon">📦</span><span>Orders</span>
+        </button>
+        <button class="nav-btn" data-nav="cart" style="position:relative">
+          <span class="icon">🛒</span><span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="nav-btn" data-nav="login">
+          <span class="icon">👤</span><span>Account</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       PAGE VIEWS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <main id="main-content" style="flex:1">
+
+    <!-- ─── HOME ────────────────────────────────────────────────────────── -->
+    <div id="page-home" class="page-view">
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-main">
+            <span class="accent-badge">🛡 Buyer protection on every order</span>
+            <h1 id="hero-title">Shop trusted dealers through Arho</h1>
+            <p>Local and international dealer catalogs with delivery coordination and buyer protection — all in one marketplace.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="category">Start shopping</button>
+              <button class="btn btn-outline" data-nav="category" data-sort="deals">Today's deals</button>
+            </div>
+          </div>
+          <div class="hero-side" aria-label="Featured categories">
+            <div class="promo-card pharmacy" data-nav="category" data-cat="pharmacy" style="cursor:pointer">
+              <h2>Pharmacy essentials from licensed partners</h2>
+              <p>Local delivery · Licensed dealers</p>
+            </div>
+            <div class="promo-card grocery" data-nav="category" data-cat="grocery" style="cursor:pointer">
+              <h2>Fresh groceries from nearby dealers</h2>
+              <p>Same-day options in supported areas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust-bar">
+        <div class="trust-item"><span class="ti-icon">🚚</span><div><strong>Fast delivery</strong><span>Dealer to your door</span></div></div>
+        <div class="trust-item"><span class="ti-icon">🛡</span><div><strong>Buyer protection</strong><span>Every order covered</span></div></div>
+        <div class="trust-item"><span class="ti-icon">✅</span><div><strong>Verified dealers</strong><span>Contracted &amp; reviewed</span></div></div>
+        <div class="trust-item"><span class="ti-icon">↩</span><div><strong>Easy returns</strong><span>Clear return records</span></div></div>
+      </div>
+
+      <section class="section" aria-labelledby="cat-title">
+        <div class="container">
+          <div class="section-head">
+            <div><p class="section-kicker">Departments</p><h2 class="section-title" id="cat-title">Shop by category</h2></div>
+            <button class="link-arrow" data-nav="category">View all →</button>
+          </div>
+          <div class="cat-strip" id="home-cat-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="deals-title" style="background:#fff;padding:24px 0">
+        <div class="container">
+          <div class="section-head">
+            <div><p class="section-kicker">🔥 Limited time</p><h2 class="section-title" id="deals-title">Deals of the day</h2><p class="section-copy">Best discounts from contracted Arho dealers.</p></div>
+            <button class="link-arrow" data-nav="category" data-sort="deals">All deals →</button>
+          </div>
+          <div class="product-grid" id="home-deals-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="shops-title">
+        <div class="container">
+          <div class="section-head">
+            <div><p class="section-kicker">Marketplace</p><h2 class="section-title" id="shops-title">Featured dealers</h2><p class="section-copy">Browse dealer stores and their full catalog.</p></div>
+            <button class="link-arrow" data-nav="category">All dealers →</button>
+          </div>
+          <div class="shop-grid" id="home-shops-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="trend-title" style="background:#fff;padding:24px 0">
+        <div class="container">
+          <div class="section-head">
+            <div><p class="section-kicker">⭐ Trending</p><h2 class="section-title" id="trend-title">Popular across Arho</h2></div>
+            <button class="link-arrow" data-nav="category" data-sort="rating">Best rated →</button>
+          </div>
+          <div class="product-grid" id="home-trending-grid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="app-cta">
+            <div>
+              <p class="section-kicker" style="color:rgba(255,255,255,.7)">Coming soon</p>
+              <h2>Track orders from the Arho app</h2>
+              <p>Delivery updates, wishlist alerts, and buyer protection claims — all in one mobile account.</p>
+            </div>
+            <div class="app-buttons">
+              <span class="store-badge">📱 App Store</span>
+              <span class="store-badge">▶ Google Play</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-home -->
+
+    <!-- ─── CATEGORY ─────────────────────────────────────────────────────── -->
+    <div id="page-category" class="page-view hide">
+      <div style="background:#fff;border-bottom:1px solid var(--border);padding:10px 0">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <nav style="font-size:.82rem;color:var(--text-light)">
+            <button class="link-arrow" data-nav="home" style="font-size:.82rem;font-weight:400">Home</button>
+            <span style="margin:0 6px">›</span><span id="cat-breadcrumb">All products</span>
+          </nav>
+          <p class="muted" style="font-size:.82rem" id="listing-count">Loading products…</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container listing-layout">
+          <aside class="panel filter-panel filter-panel-wrap" aria-label="Product filters">
+            <div class="filter-group">
+              <h3>Category</h3>
+              <label><input type="radio" name="filter-cat" value="all" checked> All categories</label>
+              <label><input type="radio" name="filter-cat" value="pharmacy"> 💊 Pharmacy</label>
+              <label><input type="radio" name="filter-cat" value="grocery"> 🥦 Grocery</label>
+              <label><input type="radio" name="filter-cat" value="electronics"> 📱 Electronics</label>
+              <label><input type="radio" name="filter-cat" value="fashion"> 👗 Fashion</label>
+              <label><input type="radio" name="filter-cat" value="home"> 🏠 Home &amp; Living</label>
+              <label><input type="radio" name="filter-cat" value="beauty"> 💄 Beauty</label>
+              <label><input type="radio" name="filter-cat" value="sports"> ⚽ Sports</label>
+            </div>
+            <div class="filter-group">
+              <h3>Price range</h3>
+              <div class="range-row">
+                <input type="number" id="price-min" placeholder="Min" min="0">
+                <span>–</span>
+                <input type="number" id="price-max" placeholder="Max" min="0">
+              </div>
+              <button class="btn btn-outline btn-sm" style="margin-top:8px;width:100%" id="apply-price">Apply</button>
+            </div>
+            <div class="filter-group">
+              <h3>Rating</h3>
+              <label><input type="radio" name="filter-rating" value="any" checked> Any rating</label>
+              <label><input type="radio" name="filter-rating" value="4"> ⭐⭐⭐⭐+ (4+)</label>
+              <label><input type="radio" name="filter-rating" value="3"> ⭐⭐⭐+ (3+)</label>
+            </div>
+            <div class="filter-group">
+              <h3>Deals</h3>
+              <label><input type="checkbox" id="filter-deals"> On sale only</label>
+            </div>
+          </aside>
+          <div>
+            <div class="listing-toolbar">
+              <div style="font-size:.84rem;font-weight:700;color:var(--text-light)">Sort by:</div>
+              <select id="sort-select" aria-label="Sort products">
+                <option value="popular">Most popular</option>
+                <option value="deals">Biggest deals</option>
+                <option value="rating">Highest rated</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select>
+            </div>
+            <div class="product-grid" id="listing-grid"></div>
+            <nav class="pagination" aria-label="Pagination" id="pagination"></nav>
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-category -->
+
+    <!-- ─── PRODUCT ───────────────────────────────────────────────────────── -->
+    <div id="page-product" class="page-view hide">
+      <div style="background:#fff;border-bottom:1px solid var(--border);padding:10px 0">
+        <div class="container">
+          <nav style="font-size:.82rem;color:var(--text-light)">
+            <button class="link-arrow" data-nav="home" style="font-weight:400;font-size:.82rem">Home</button>
+            <span style="margin:0 6px">›</span>
+            <button class="link-arrow" data-nav="category" style="font-weight:400;font-size:.82rem">Shop</button>
+            <span style="margin:0 6px">›</span>
+            <span id="product-breadcrumb">Product detail</span>
+          </nav>
+        </div>
+      </div>
+      <section class="section" style="background:#fff">
+        <div class="container product-layout" id="product-detail-area"></div>
+      </section>
+      <section class="section">
+        <div class="container feature-grid">
+          <article class="info-card panel"><h3>🛡 Buyer protection</h3><p>Every order includes protected payment handling, delivery tracking, and support if a dealer listing doesn't match.</p></article>
+          <article class="info-card panel"><h3>🏪 Dealer fulfillment</h3><p>Arho contracts the dealer who prepares your item. We coordinate delivery from the dealer to your door.</p></article>
+          <article class="info-card panel"><h3>🚚 Delivery updates</h3><p>Track pickup, dispatch, and handoff stages across local and international dealer orders in real time.</p></article>
+          <article class="info-card panel"><h3>↩ Return support</h3><p>Clear order records make issue review and return coordination easy for both buyers and dealers.</p></article>
+        </div>
+      </section>
+      <section class="section" style="background:#fff">
+        <div class="container">
+          <div class="section-head"><div><p class="section-kicker">⭐ Reviews</p><h2 class="section-title">Customer feedback</h2></div></div>
+          <div id="product-reviews" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px"></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head"><div><p class="section-kicker">More like this</p><h2 class="section-title">Related products</h2></div><button class="link-arrow" data-nav="category">Browse catalog →</button></div>
+          <div class="product-grid" id="related-grid"></div>
+        </div>
+      </section>
+    </div><!-- /page-product -->
+
+    <!-- ─── CART ──────────────────────────────────────────────────────────── -->
+    <div id="page-cart" class="page-view hide">
+      <div style="background:#fff;border-bottom:1px solid var(--border);padding:14px 0">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h1 style="margin:0;font-size:1.4rem;font-weight:900">🛒 Shopping cart</h1>
+          <button class="link-arrow" data-nav="category">← Continue shopping</button>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container cart-layout">
+          <div class="panel" style="padding:0">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border);background:var(--soft);border-radius:var(--r-lg) var(--r-lg) 0 0">
+              <h2 style="margin:0;font-size:1rem;font-weight:800">Your items</h2>
+            </div>
+            <div style="padding:0 20px" id="cart-items-list"></div>
+          </div>
+          <aside>
+            <div class="summary-card" style="position:sticky;top:80px">
+              <h2 style="font-size:1rem;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:4px">Order summary</h2>
+              <div id="cart-summary-rows"></div>
+              <div class="summary-actions" style="margin-top:16px">
+                <button class="btn btn-primary" data-nav="checkout" style="font-size:1rem;min-height:48px;border-radius:var(--r-md)">Proceed to checkout →</button>
+                <button class="btn btn-outline" data-nav="category">Continue shopping</button>
+              </div>
+              <div style="margin-top:16px;padding:12px;background:var(--green-soft);border-radius:var(--r-sm);display:flex;gap:8px;align-items:flex-start">
+                <span style="font-size:1.1rem">🛡</span>
+                <div><strong style="font-size:.82rem;color:var(--green);display:block">Arho buyer protection</strong><span style="font-size:.78rem;color:var(--text-light)">Every order is protected and tracked from dealer to door.</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div><!-- /page-cart -->
+
+    <!-- ─── CHECKOUT ──────────────────────────────────────────────────────── -->
+    <div id="page-checkout" class="page-view hide">
+      <div class="checkout-header">
+        <div class="checkout-header-inner">
+          <button class="logo" data-nav="home" style="background:none;border:none;cursor:pointer">
+            <div class="logo-mark">a</div>
+            arho
+          </button>
+          <h1>Checkout</h1>
+          <div class="checkout-secure">🔒 Secure checkout</div>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container checkout-layout">
+          <div>
+            <!-- Shipping -->
+            <div class="co-section">
+              <div class="co-section-head"><span class="co-step">1</span><h2>Shipping address</h2></div>
+              <div class="co-section-body">
+                <div class="field-row">
+                  <div class="form-field"><label for="co-fname">First name</label><input id="co-fname" autocomplete="given-name" placeholder="Ahmed"></div>
+                  <div class="form-field"><label for="co-lname">Last name</label><input id="co-lname" autocomplete="family-name" placeholder="Ali"></div>
+                </div>
+                <div class="form-field"><label for="co-addr">Street address</label><input id="co-addr" autocomplete="street-address" placeholder="Street address or P.O. Box"></div>
+                <div class="field-row">
+                  <div class="form-field"><label for="co-city">City</label><input id="co-city" autocomplete="address-level2" placeholder="City"></div>
+                  <div class="form-field"><label for="co-country">Country</label><input id="co-country" autocomplete="country-name" placeholder="Country"></div>
+                </div>
+                <div class="form-field"><label for="co-phone">Mobile number</label><input id="co-phone" type="tel" autocomplete="tel" placeholder="+253 77 000 000"><div class="hint">For delivery updates</div></div>
+              </div>
+            </div>
+            <!-- Payment -->
+            <div class="co-section">
+              <div class="co-section-head"><span class="co-step">2</span><h2>Payment method</h2></div>
+              <div class="co-section-body">
+                <div class="pay-option active" id="pay-opt-card" data-pay="card">
+                  <div class="pay-option-top">
+                    <input type="radio" name="pay-method" value="card" checked>
+                    <div class="pay-label"><strong>Credit / Debit card</strong></div>
+                    <div class="card-logos"><span class="card-logo visa">VISA</span><span class="card-logo mc">MC</span><span class="card-logo amex">AMEX</span></div>
+                  </div>
+                  <div class="pay-option-body" id="card-fields">
+                    <div class="form-field"><label for="co-ccname">Cardholder name</label><input id="co-ccname" autocomplete="cc-name" placeholder="Name on card"></div>
+                    <div class="form-field"><label for="co-ccnum">Card number</label><input id="co-ccnum" autocomplete="cc-number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></div>
+                    <div class="field-row">
+                      <div class="form-field"><label for="co-ccexp">Expiry date</label><input id="co-ccexp" autocomplete="cc-exp" maxlength="7" placeholder="MM / YY"></div>
+                      <div class="form-field"><label for="co-cccvv">CVV</label><input id="co-cccvv" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="•••"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pay-option" id="pay-opt-cod" data-pay="cod">
+                  <div class="pay-option-top">
+                    <input type="radio" name="pay-method" value="cod">
+                    <div class="pay-label"><strong>Cash on delivery (COD)</strong><span>Pay in cash when your order arrives</span></div>
+                  </div>
+                </div>
+                <div class="pay-option" id="pay-opt-wallet" data-pay="wallet">
+                  <div class="pay-option-top">
+                    <input type="radio" name="pay-method" value="wallet">
+                    <div class="pay-label"><strong>Wallet</strong><span>EVC or Waafi mobile payment</span></div>
+                    <div class="card-logos"><span class="card-logo evc">EVC</span><span class="card-logo waafi">WAAFI</span></div>
+                  </div>
+                  <div class="pay-option-body hide" id="wallet-fields">
+                    <p style="font-size:.85rem;font-weight:700;margin-bottom:10px">Choose your wallet provider:</p>
+                    <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+                      <label style="display:flex;align-items:center;gap:6px;font-size:.85rem;cursor:pointer"><input type="radio" name="wallet-prov" value="evc"> <span class="card-logo evc" style="margin-right:2px">EVC</span> EVC Plus</label>
+                      <label style="display:flex;align-items:center;gap:6px;font-size:.85rem;cursor:pointer"><input type="radio" name="wallet-prov" value="waafi"> <span class="card-logo waafi" style="margin-right:2px">WAAFI</span> Waafi</label>
+                    </div>
+                    <div class="form-field"><label for="co-wallet-phone">Wallet phone number</label><input id="co-wallet-phone" type="tel" placeholder="e.g. 061 234 5678" maxlength="15"><div class="hint">Number linked to your wallet</div></div>
+                  </div>
+                </div>
+                <p class="form-error" id="co-error"></p>
+                <button class="place-btn" id="co-place-mobile" style="display:none;margin-top:8px" onclick="App.checkout.placeOrder()">Place your order</button>
+              </div>
+            </div>
+          </div>
+          <aside>
+            <div class="order-box">
+              <button class="place-btn" onclick="App.checkout.placeOrder()">Place your order</button>
+              <p class="agree-text">By placing your order, you agree to Arho's <a href="#">conditions of use</a> and <a href="#">privacy notice</a>.</p>
+              <div id="co-totals" style="margin-top:14px"></div>
+              <div class="protection-line">🛡 Arho buyer protection on every order</div>
+            </div>
+            <div class="order-box" style="margin-top:14px">
+              <h3>Order items</h3>
+              <div id="co-items-list"></div>
+              <button class="link-arrow" data-nav="cart" style="margin-top:10px;display:block">← Edit cart</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div><!-- /page-checkout -->
+
+    <!-- ─── ORDERS ────────────────────────────────────────────────────────── -->
+    <div id="page-orders" class="page-view hide">
+      <div style="background:#fff;border-bottom:1px solid var(--border);padding:16px 0">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <h1 style="margin:0;font-size:1.4rem;font-weight:900">📦 My Orders</h1>
+            <p style="margin:4px 0 0;color:var(--text-light);font-size:.85rem">Track and manage all your Arho orders</p>
+          </div>
+          <button class="btn btn-primary" data-nav="category" style="min-height:38px;font-size:.86rem">+ New order</button>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container checkout-layout">
+          <div id="orders-list"></div>
+          <aside>
+            <div class="panel" style="padding:20px;position:sticky;top:80px">
+              <h2 style="font-size:.95rem;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px">📋 Order status guide</h2>
+              <div style="display:grid;gap:12px">
+                <div style="display:flex;gap:10px;align-items:flex-start"><span class="chip chip-pending" style="flex-shrink:0">Pending</span><span style="font-size:.82rem;color:var(--text-light)">Order received. Waiting for dealer confirmation.</span></div>
+                <div style="display:flex;gap:10px;align-items:flex-start"><span class="chip chip-confirmed" style="flex-shrink:0">Confirmed</span><span style="font-size:.82rem;color:var(--text-light)">Dealer confirmed. Courier being assigned.</span></div>
+                <div style="display:flex;gap:10px;align-items:flex-start"><span class="chip chip-dispatch" style="flex-shrink:0">Dispatched</span><span style="font-size:.82rem;color:var(--text-light)">Courier picked up. On the way to you.</span></div>
+                <div style="display:flex;gap:10px;align-items:flex-start"><span class="chip chip-delivered" style="flex-shrink:0">Delivered</span><span style="font-size:.82rem;color:var(--text-light)">Order delivered to your address.</span></div>
+                <div style="display:flex;gap:10px;align-items:flex-start"><span class="chip chip-cancelled" style="flex-shrink:0">Cancelled</span><span style="font-size:.82rem;color:var(--text-light)">Order was cancelled by you or the dealer.</span></div>
+              </div>
+              <div style="margin-top:20px;padding:14px;background:var(--orange-soft);border-radius:var(--r-sm)">
+                <strong style="font-size:.88rem;color:var(--orange-dark)">🛡 Buyer protection</strong>
+                <p style="margin:6px 0 0;font-size:.8rem;color:var(--orange-dark)">Every order is covered. If something goes wrong, Arho supports you through the resolution.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div><!-- /page-orders -->
+
+    <!-- ─── LOGIN ─────────────────────────────────────────────────────────── -->
+    <div id="page-login" class="page-view hide">
+      <div class="login-page">
+        <div class="login-shell">
+          <div class="login-banner">
+            <div>
+              <p style="font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.7);margin-bottom:8px">Welcome to</p>
+              <h2>Arho Marketplace</h2>
+              <p style="font-size:.9rem;color:rgba(255,255,255,.85);margin-top:6px">Shop from trusted local and international dealers with delivery coordination and buyer protection on every order.</p>
+            </div>
+            <div>
+              <div class="login-feature"><div class="lf-icon">🛡</div><div class="lf-text"><strong>Buyer protection</strong><span>Every order is covered from payment to delivery</span></div></div>
+              <div class="login-feature"><div class="lf-icon">🚚</div><div class="lf-text"><strong>Tracked delivery</strong><span>Real-time updates from dealer to your door</span></div></div>
+              <div class="login-feature"><div class="lf-icon">🏪</div><div class="lf-text"><strong>Verified dealers</strong><span>Contracted and reviewed marketplace sellers</span></div></div>
+            </div>
+          </div>
+          <div class="auth-card" id="auth-card">
+            <div class="auth-tabs">
+              <button class="auth-tab active" data-auth-tab="signin">Sign in</button>
+              <button class="auth-tab" data-auth-tab="register">Register</button>
+            </div>
+            <div class="auth-tab-panel active" id="auth-panel-signin">
+              <button class="google-btn" onclick="App.auth.googleSignIn()">
+                <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.6H24v8.7h12.7c-.6 3-2.3 5.5-4.9 7.2v6h7.9c4.6-4.3 7.3-10.6 7.3-17.3z"/><path fill="#34A853" d="M24 47c6.5 0 11.9-2.1 15.9-5.8l-7.9-6c-2.1 1.4-4.8 2.2-8 2.2-6.1 0-11.3-4.1-13.2-9.7H2.6v6.2C6.6 41.8 14.8 47 24 47z"/><path fill="#FBBC05" d="M10.8 27.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.2.7-4.7v-6.2H2.6C.9 15.6 0 19.7 0 24s.9 8.4 2.6 11.9l8.2-8.2z"/><path fill="#EA4335" d="M24 9.6c3.4 0 6.5 1.2 8.9 3.5l6.6-6.6C35.9 2.6 30.5.5 24 .5 14.8.5 6.6 5.7 2.6 13.5l8.2 6.2c1.9-5.6 7.1-10.1 13.2-10.1z"/></svg>
+                Continue with Google
+              </button>
+              <div class="auth-divider"><span>or continue with email</span></div>
+              <div class="auth-form">
+                <div class="form-field"><label for="si-email">Email address</label><input id="si-email" type="email" placeholder="you@example.com"></div>
+                <div class="form-field"><label for="si-pass">Password</label><input id="si-pass" type="password" placeholder="Your password"></div>
+                <button class="btn btn-primary" style="width:100%;min-height:46px;margin-top:4px" onclick="App.auth.signIn()">Sign in to Arho</button>
+                <button class="link-arrow" data-nav="checkout" style="width:100%;text-align:center;display:block;margin-top:10px;font-weight:400;font-size:.84rem;color:var(--text-light)">Continue as guest →</button>
+              </div>
+            </div>
+            <div class="auth-tab-panel" id="auth-panel-register">
+              <button class="google-btn" onclick="App.auth.googleSignIn()">
+                <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.6H24v8.7h12.7c-.6 3-2.3 5.5-4.9 7.2v6h7.9c4.6-4.3 7.3-10.6 7.3-17.3z"/><path fill="#34A853" d="M24 47c6.5 0 11.9-2.1 15.9-5.8l-7.9-6c-2.1 1.4-4.8 2.2-8 2.2-6.1 0-11.3-4.1-13.2-9.7H2.6v6.2C6.6 41.8 14.8 47 24 47z"/><path fill="#FBBC05" d="M10.8 27.7c-.5-1.4-.7-2.9-.7-4.7s.3-3.2.7-4.7v-6.2H2.6C.9 15.6 0 19.7 0 24s.9 8.4 2.6 11.9l8.2-8.2z"/><path fill="#EA4335" d="M24 9.6c3.4 0 6.5 1.2 8.9 3.5l6.6-6.6C35.9 2.6 30.5.5 24 .5 14.8.5 6.6 5.7 2.6 13.5l8.2 6.2c1.9-5.6 7.1-10.1 13.2-10.1z"/></svg>
+                Sign up with Google
+              </button>
+              <div class="auth-divider"><span>or create with email</span></div>
+              <div class="auth-form">
+                <div class="form-field"><label for="reg-name">Full name</label><input id="reg-name" placeholder="Ahmed Ali"></div>
+                <div class="form-field"><label for="reg-email">Email address</label><input id="reg-email" type="email" placeholder="you@example.com"></div>
+                <div class="form-field"><label for="reg-pass">Password</label><input id="reg-pass" type="password" placeholder="Min 6 characters"></div>
+                <div class="form-field"><label for="reg-pass2">Confirm password</label><input id="reg-pass2" type="password" placeholder="Repeat password"></div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-light);margin-bottom:12px;cursor:pointer"><input type="checkbox" id="reg-agree"> I agree to the <a href="#" style="color:var(--blue)">Terms</a> &amp; <a href="#" style="color:var(--blue)">Privacy Policy</a></label>
+                <button class="btn btn-primary" style="width:100%;min-height:46px" onclick="App.auth.register()">Create account</button>
+              </div>
+            </div>
+            <div class="auth-tab-panel" id="auth-panel-success" style="display:none">
+              <div class="auth-success">
+                <div class="big-icon">✅</div>
+                <h3 id="auth-success-title">Welcome to Arho!</h3>
+                <p style="font-size:.88rem;color:var(--text-light)" id="auth-success-msg">You're signed in.</p>
+                <button class="btn btn-primary" data-nav="home" style="margin-top:16px">Start shopping →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /page-login -->
+
+  </main>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────────────── -->
+  <footer id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Arho</h4>
+          <a href="#">About us</a>
+          <a href="#">How it works</a>
+          <a href="#">Dealer program</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer</h4>
+          <a href="#">Help center</a>
+          <a href="#">Track my order</a>
+          <a href="#">Returns</a>
+          <a href="#">Buyer protection</a>
+        </div>
+        <div class="footer-col">
+          <h4>Dealers</h4>
+          <a href="#">Start selling</a>
+          <a href="#">Dealer portal</a>
+          <a href="#">Contracts</a>
+          <a href="#">Delivery partners</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Conditions of use</a>
+          <a href="#">Privacy notice</a>
+          <a href="#">Cookie policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-logo">arho</span>
+        <span>© 2026 Arho Marketplace. All rights reserved.</span>
+        <span>🇩🇯 Serving Djibouti &amp; beyond</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       APPLICATION JAVASCRIPT
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <script>
+  'use strict';
+
+  /* ────────────────────────────────────────────────────────────────────────
+     DEMO DATA
+  ──────────────────────────────────────────────────────────────────────── */
+  const CATEGORIES = [
+    { id:'pharmacy',    label:'Pharmacy',    icon:'💊' },
+    { id:'grocery',     label:'Grocery',     icon:'🥦' },
+    { id:'electronics', label:'Electronics', icon:'📱' },
+    { id:'fashion',     label:'Fashion',     icon:'👗' },
+    { id:'home',        label:'Home',        icon:'🏠' },
+    { id:'beauty',      label:'Beauty',      icon:'💄' },
+    { id:'sports',      label:'Sports',      icon:'⚽' },
+    { id:'books',       label:'Books',       icon:'📚' },
+  ];
+
+  const DEALERS = [
+    { id:'d1', name:'MedCare Pharma',    icon:'🏥', cat:'pharmacy',    rating:4.8, products:42 },
+    { id:'d2', name:'FreshMart',         icon:'🛒', cat:'grocery',     rating:4.6, products:180 },
+    { id:'d3', name:'TechHub DJ',        icon:'📱', cat:'electronics', rating:4.7, products:95 },
+    { id:'d4', name:'StyleVille',        icon:'👗', cat:'fashion',     rating:4.5, products:220 },
+    { id:'d5', name:'HomeNest',          icon:'🏠', cat:'home',        rating:4.4, products:130 },
+    { id:'d6', name:'GlowUp Beauty',     icon:'💄', cat:'beauty',      rating:4.9, products:65 },
+  ];
+
+  const PRODUCTS = [
+    { id:1,  name:'Paracetamol 500mg × 20',  cat:'pharmacy',    dealer:'d1', price:2.5,  orig:null,  discount:null, rating:4.8, reviews:312, icon:'💊', desc:'Trusted pain relief and fever reducer. Paracetamol tablets from licensed pharmacy partners.' },
+    { id:2,  name:'Vitamin C 1000mg',        cat:'pharmacy',    dealer:'d1', price:5.9,  orig:8.5,   discount:31,   rating:4.7, reviews:198, icon:'🍊', desc:'Immune support supplement. High-dose Vitamin C tablets, 60 per bottle.' },
+    { id:3,  name:'Amoxicillin 250mg',       cat:'pharmacy',    dealer:'d1', price:4.2,  orig:null,  discount:null, rating:4.6, reviews:87,  icon:'💉', desc:'Antibiotic prescribed for bacterial infections. Requires valid prescription.' },
+    { id:4,  name:'Fresh Tomatoes 1kg',      cat:'grocery',     dealer:'d2', price:1.2,  orig:null,  discount:null, rating:4.5, reviews:540, icon:'🍅', desc:'Locally sourced fresh tomatoes, delivered daily from FreshMart network.' },
+    { id:5,  name:'Basmati Rice 5kg',        cat:'grocery',     dealer:'d2', price:6.8,  orig:8.0,   discount:15,   rating:4.7, reviews:423, icon:'🍚', desc:'Premium long-grain basmati rice. Perfect for Djiboutian rice dishes.' },
+    { id:6,  name:'Cooking Oil 2L',          cat:'grocery',     dealer:'d2', price:3.5,  orig:4.2,   discount:17,   rating:4.6, reviews:290, icon:'🫙', desc:'All-purpose cooking oil, double-filtered and packaged in 2L bottles.' },
+    { id:7,  name:'Samsung Galaxy A15',      cat:'electronics', dealer:'d3', price:189,  orig:220,   discount:14,   rating:4.6, reviews:156, icon:'📱', desc:'6.5" display, 5000mAh battery, 128GB storage. 4G ready for Djibouti networks.' },
+    { id:8,  name:'Wireless Earbuds Pro',    cat:'electronics', dealer:'d3', price:34,   orig:49,    discount:31,   rating:4.5, reviews:203, icon:'🎧', desc:'True wireless earbuds with 24hr battery life and active noise cancellation.' },
+    { id:9,  name:'USB-C Fast Charger 65W',  cat:'electronics', dealer:'d3', price:12,   orig:null,  discount:null, rating:4.7, reviews:441, icon:'🔌', desc:'65W GaN charger compatible with all USB-C devices. Compact travel design.' },
+    { id:10, name:'Men\'s Linen Shirt',      cat:'fashion',     dealer:'d4', price:22,   orig:30,    discount:27,   rating:4.5, reviews:117, icon:'👔', desc:'Breathable linen shirt for the Djibouti heat. Available in S–XL.' },
+    { id:11, name:'Women\'s Abaya',          cat:'fashion',     dealer:'d4', price:38,   orig:null,  discount:null, rating:4.8, reviews:89,  icon:'👘', desc:'Premium quality abaya with modern cut. Multiple colours available.' },
+    { id:12, name:'Sports Sneakers',         cat:'fashion',     dealer:'d4', price:55,   orig:70,    discount:21,   rating:4.4, reviews:134, icon:'👟', desc:'Lightweight running sneakers with cushioned sole. Men\'s and women\'s sizes.' },
+    { id:13, name:'Air Purifier',            cat:'home',        dealer:'d5', price:79,   orig:99,    discount:20,   rating:4.6, reviews:72,  icon:'💨', desc:'HEPA air purifier covers 30m². Quiet mode for bedroom use.' },
+    { id:14, name:'Non-stick Cookware Set',  cat:'home',        dealer:'d5', price:48,   orig:65,    discount:26,   rating:4.7, reviews:165, icon:'🍳', desc:'5-piece non-stick cookware set with heat-resistant handles.' },
+    { id:15, name:'Moisturiser SPF 30',      cat:'beauty',      dealer:'d6', price:14,   orig:null,  discount:null, rating:4.9, reviews:330, icon:'🧴', desc:'Daily moisturiser with SPF 30 sun protection. Dermatologist tested.' },
+    { id:16, name:'Natural Hair Butter',     cat:'beauty',      dealer:'d6', price:11,   orig:15,    discount:27,   rating:4.8, reviews:247, icon:'✨', desc:'Shea-butter based hair treatment with argan oil. For all hair types.' },
+  ];
+
+  const REVIEWS = [
+    { name:'Hodan F.',  rating:5, text:'Super fast delivery! Product exactly as described. Very happy with Arho.',        product:'General' },
+    { name:'Omar A.',   rating:4, text:'Good quality. Packaging was solid and courier was polite. Will order again.',       product:'General' },
+    { name:'Fatouma I.',rating:5, text:'Buyer protection gave me peace of mind. Had a small issue and Arho resolved it fast.',product:'General' },
+    { name:'Ali M.',    rating:4, text:'Great selection of products. Price is fair. Delivery was one day late but ok.',      product:'General' },
+  ];
+
+  const SAMPLE_ORDERS = [
+    { id:'ARH-00124', date:'2 Jun 2026', status:'delivered',  total:12.50, items:[{name:'Paracetamol 500mg × 20',icon:'💊',qty:2,price:2.5},{name:'Vitamin C 1000mg',icon:'🍊',qty:1,price:5.9}] },
+    { id:'ARH-00131', date:'4 Jun 2026', status:'dispatched', total:34.00, items:[{name:'Wireless Earbuds Pro',icon:'🎧',qty:1,price:34}] },
+    { id:'ARH-00138', date:'5 Jun 2026', status:'confirmed',  total:8.00,  items:[{name:'Fresh Tomatoes 1kg',icon:'🍅',qty:3,price:1.2},{name:'Cooking Oil 2L',icon:'🫙',qty:1,price:3.5}] },
+  ];
+
+  /* ────────────────────────────────────────────────────────────────────────
+     CART STATE  (persisted in localStorage)
+  ──────────────────────────────────────────────────────────────────────── */
+  const Cart = (() => {
+    const KEY = 'arho_cart';
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { items = []; }
+
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e){} };
+    const get  = () => items;
+    const count = () => items.reduce((s,i) => s + i.qty, 0);
+    const total = () => items.reduce((s,i) => s + i.price * i.qty, 0);
+
+    const add = (product, qty=1) => {
+      const ex = items.find(i => i.id === product.id);
+      if (ex) ex.qty += qty; else items.push({ id:product.id, name:product.name, icon:product.icon, price:product.price, dealer: DEALERS.find(d=>d.id===product.dealer)?.name || '', qty });
+      save(); updateCartBadge();
+    };
+    const remove = (id) => { items = items.filter(i => i.id !== id); save(); updateCartBadge(); };
+    const setQty = (id, qty) => { const it = items.find(i=>i.id===id); if(it) { if(qty<1) remove(id); else { it.qty=qty; save(); } } updateCartBadge(); };
+    const clear = () => { items = []; save(); updateCartBadge(); };
+    return { get, count, total, add, remove, setQty, clear };
+  })();
+
+  /* ────────────────────────────────────────────────────────────────────────
+     UTILS
+  ──────────────────────────────────────────────────────────────────────── */
+  const fmt = (n) => '$' + Number(n).toFixed(2);
+  const stars = (r) => '⭐'.repeat(Math.round(r));
+
+  const updateCartBadge = () => {
+    const el = document.getElementById('cart-count');
+    if (el) { el.textContent = Cart.count(); el.style.display = Cart.count() ? 'grid' : 'none'; }
+  };
+
+  const toast = (msg, type='') => {
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' '+type : '');
+    el.textContent = msg;
+    document.getElementById('toast-container').appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  };
+
+  /* ────────────────────────────────────────────────────────────────────────
+     ROUTER
+  ──────────────────────────────────────────────────────────────────────── */
+  const Router = (() => {
+    const pages = ['home','category','product','cart','checkout','orders','login'];
+    let current = 'home';
+    let productId = null;
+
+    const show = (page, opts={}) => {
+      pages.forEach(p => {
+        const el = document.getElementById('page-'+p);
+        if (el) el.classList.toggle('hide', p !== page);
+      });
+      current = page;
+      window.scrollTo(0,0);
+      Renderer.render(page, opts);
+    };
+
+    const navigate = (page, opts={}) => {
+      location.hash = '#' + page + (opts.id ? '/'+opts.id : '');
+      show(page, opts);
+    };
+
+    const init = () => {
+      const hash = location.hash.replace('#','') || 'home';
+      const [pg, id] = hash.split('/');
+      show(pages.includes(pg) ? pg : 'home', id ? {id} : {});
+
+      document.addEventListener('click', e => {
+        const t = e.target.closest('[data-nav]');
+        if (t) {
+          e.preventDefault();
+          const page = t.dataset.nav;
+          const sort = t.dataset.sort;
+          const cat  = t.dataset.cat;
+          navigate(page, { sort, cat });
+        }
+      });
+    };
+
+    return { navigate, init, getCurrent:()=>current };
+  })();
+
+  /* ────────────────────────────────────────────────────────────────────────
+     RENDERERS
+  ──────────────────────────────────────────────────────────────────────── */
+  const Renderer = (() => {
+
+    const productCard = (p, showAddBtn=true) => {
+      const dealer = DEALERS.find(d=>d.id===p.dealer);
+      return `
+        <div class="product-card">
+          <div class="product-img" onclick="App.goProduct(${p.id})">
+            ${p.discount ? `<span class="discount-badge">-${p.discount}%</span>` : ''}
+            <span>${p.icon}</span>
+          </div>
+          <div class="product-body" onclick="App.goProduct(${p.id})" style="cursor:pointer">
+            <div class="product-name">${p.name}</div>
+            <div class="product-dealer">${dealer?.name||''}</div>
+            <div class="stars" style="font-size:.78rem">${stars(p.rating)} <span style="color:var(--text-light);font-size:.72rem">(${p.reviews})</span></div>
+            <div style="margin-top:auto;padding-top:6px">
+              ${p.orig ? `<span class="product-price-orig">${fmt(p.orig)}</span>` : ''}
+              <div class="product-price">${fmt(p.price)}</div>
+            </div>
+          </div>
+          ${showAddBtn ? `<div class="product-footer"><button class="btn btn-primary btn-sm" onclick="App.addToCart(${p.id})">+ Add to cart</button></div>` : ''}
+        </div>`;
+    };
+
+    const home = (opts) => {
+      // Categories
+      const catGrid = document.getElementById('home-cat-grid');
+      if (catGrid) catGrid.innerHTML = CATEGORIES.map(c => `
+        <div class="cat-card" onclick="App.goCategory('${c.id}')">
+          <span class="cat-icon">${c.icon}</span>
+          <span>${c.label}</span>
+        </div>`).join('');
+
+      // Deals
+      const dealsGrid = document.getElementById('home-deals-grid');
+      if (dealsGrid) dealsGrid.innerHTML = PRODUCTS.filter(p=>p.discount).slice(0,4).map(p=>productCard(p)).join('');
+
+      // Shops
+      const shopsGrid = document.getElementById('home-shops-grid');
+      if (shopsGrid) shopsGrid.innerHTML = DEALERS.slice(0,4).map(d=>`
+        <div class="shop-card" onclick="App.goCategory(null,'${d.id}')">
+          <span class="shop-icon">${d.icon}</span>
+          <div class="shop-name">${d.name}</div>
+          <div class="shop-meta">${stars(d.rating)} · ${d.products} products</div>
+        </div>`).join('');
+
+      // Trending
+      const trendGrid = document.getElementById('home-trending-grid');
+      if (trendGrid) trendGrid.innerHTML = [...PRODUCTS].sort((a,b)=>b.rating-a.rating).slice(0,4).map(p=>productCard(p)).join('');
+
+      if (opts.sort) document.getElementById('sort-select') && (document.getElementById('sort-select').value = opts.sort);
+    };
+
+    const category = (opts={}) => {
+      let products = [...PRODUCTS];
+      const catFilter = opts.cat || 'all';
+      const sortVal   = opts.sort || 'popular';
+
+      if (catFilter !== 'all') products = products.filter(p=>p.cat===catFilter);
+
+      if (sortVal==='deals')      products.sort((a,b)=>(b.discount||0)-(a.discount||0));
+      else if (sortVal==='rating') products.sort((a,b)=>b.rating-a.rating);
+      else if (sortVal==='price-low') products.sort((a,b)=>a.price-b.price);
+      else if (sortVal==='price-high') products.sort((a,b)=>b.price-a.price);
+
+      const grid = document.getElementById('listing-grid');
+      if (grid) grid.innerHTML = products.length
+        ? products.map(p=>productCard(p)).join('')
+        : '<div class="empty-state"><div class="big-icon">🔍</div><h3>No products found</h3><p>Try adjusting the filters.</p></div>';
+
+      const countEl = document.getElementById('listing-count');
+      if (countEl) countEl.textContent = `${products.length} products`;
+
+      const bc = document.getElementById('cat-breadcrumb');
+      if (bc) bc.textContent = catFilter==='all' ? 'All products' : CATEGORIES.find(c=>c.id===catFilter)?.label || 'Products';
+
+      // wire up sort select
+      const ss = document.getElementById('sort-select');
+      if (ss) { ss.value = sortVal; ss.onchange = e => category({cat:catFilter, sort:e.target.value}); }
+
+      // wire category radios
+      document.querySelectorAll('[name=filter-cat]').forEach(r => {
+        if (r.value===catFilter) r.checked = true;
+        r.onchange = () => category({cat:r.value, sort:sortVal});
+      });
+    };
+
+    const product = (opts={}) => {
+      const p = PRODUCTS.find(pr=>pr.id===Number(opts.id)) || PRODUCTS[0];
+      const dealer = DEALERS.find(d=>d.id===p.dealer);
+      const bc = document.getElementById('product-breadcrumb');
+      if (bc) bc.textContent = p.name;
+
+      const area = document.getElementById('product-detail-area');
+      if (area) area.innerHTML = `
+        <div class="product-gallery">
+          <div class="gallery-main"><span>${p.icon}</span></div>
+          <div class="gallery-thumbs">
+            <div class="gallery-thumb active">${p.icon}</div>
+            <div class="gallery-thumb">📦</div>
+            <div class="gallery-thumb">🏷</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h1>${p.name}</h1>
+          <div class="product-dealer-badge">🏪 ${dealer?.name||'Arho Dealer'}</div>
+          <div style="margin-bottom:10px"><span class="stars">${stars(p.rating)}</span> <span style="font-size:.82rem;color:var(--text-light)">${p.rating} · ${p.reviews} reviews</span></div>
+          <div class="price-row">
+            <span class="price-main">${fmt(p.price)}</span>
+            ${p.orig ? `<span class="price-orig">${fmt(p.orig)}</span><span class="price-save">Save ${fmt(p.orig-p.price)}</span>` : ''}
+          </div>
+          <div class="variant-row">
+            <label>Quantity</label>
+            <div class="qty-row">
+              <div class="qty-control">
+                <button class="qty-btn" onclick="this.nextElementSibling.textContent=Math.max(1,+this.nextElementSibling.textContent-1)">−</button>
+                <span class="qty-val">1</span>
+                <button class="qty-btn" onclick="this.previousElementSibling.textContent=+this.previousElementSibling.textContent+1">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="product-desc">${p.desc}</p>
+          <button class="btn btn-primary add-to-cart-btn" onclick="App.addToCartWithQty(${p.id})">🛒 Add to cart</button>
+          <button class="btn buy-now-btn" onclick="App.buyNow(${p.id})">⚡ Buy now</button>
+          <div style="margin-top:14px;padding:12px;background:var(--green-soft);border-radius:var(--r-sm);font-size:.82rem;color:var(--green)">
+            🛡 <strong>Arho Buyer Protection</strong> — covered from payment to delivery.
+          </div>
+        </div>`;
+
+      // Reviews
+      const rev = document.getElementById('product-reviews');
+      if (rev) rev.innerHTML = REVIEWS.map(r=>`
+        <div class="panel" style="padding:16px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <strong style="font-size:.88rem">${r.name}</strong>
+            <span class="stars" style="font-size:.78rem">${stars(r.rating)}</span>
+          </div>
+          <p style="font-size:.83rem;color:var(--text-light)">${r.text}</p>
+        </div>`).join('');
+
+      // Related
+      const rel = document.getElementById('related-grid');
+      if (rel) rel.innerHTML = PRODUCTS.filter(pr=>pr.cat===p.cat && pr.id!==p.id).slice(0,4).map(pr=>productCard(pr)).join('');
+    };
+
+    const cart = () => {
+      const items = Cart.get();
+      const list  = document.getElementById('cart-items-list');
+      const summ  = document.getElementById('cart-summary-rows');
+
+      if (list) {
+        if (!items.length) {
+          list.innerHTML = `<div class="empty-state"><div class="big-icon">🛒</div><h3>Your cart is empty</h3><p>Browse the shop and add items you like.</p><button class="btn btn-primary" data-nav="category" style="margin-top:14px">Start shopping</button></div>`;
+        } else {
+          list.innerHTML = items.map(it=>`
+            <div class="cart-item">
+              <div class="cart-thumb">${it.icon}</div>
+              <div class="cart-item-info">
+                <div class="cart-item-name">${it.name}</div>
+                <div class="cart-item-dealer">${it.dealer}</div>
+                <div class="cart-item-controls">
+                  <div class="qty-control">
+                    <button class="qty-btn" onclick="App.cartQty(${it.id},-1)">−</button>
+                    <span class="qty-val">${it.qty}</span>
+                    <button class="qty-btn" onclick="App.cartQty(${it.id},1)">+</button>
+                  </div>
+                  <button class="remove-btn" onclick="App.cartRemove(${it.id})">Remove</button>
+                </div>
+              </div>
+              <div class="cart-item-price">${fmt(it.price * it.qty)}</div>
+            </div>`).join('');
+        }
+      }
+
+      if (summ) {
+        const subtotal = Cart.total();
+        const shipping = items.length ? 4.99 : 0;
+        const prot     = items.length ? 1.50 : 0;
+        const grand    = subtotal + shipping + prot;
+        summ.innerHTML = `
+          <div class="summary-row"><span>Subtotal (${Cart.count()} items)</span><span>${fmt(subtotal)}</span></div>
+          <div class="summary-row"><span>Shipping &amp; handling</span><span>${fmt(shipping)}</span></div>
+          <div class="summary-row"><span>Buyer protection</span><span>${fmt(prot)}</span></div>
+          <div class="summary-row summary-total"><span>Order total</span><span>${fmt(grand)}</span></div>`;
+      }
+    };
+
+    const checkout = () => {
+      const items = Cart.get();
+      const itemsList = document.getElementById('co-items-list');
+      if (itemsList) {
+        itemsList.innerHTML = items.length
+          ? items.map(it=>`
+            <div class="order-item-row">
+              <div class="order-item-thumb">${it.icon}</div>
+              <div class="order-item-info"><strong>${it.name}</strong><span>Qty: ${it.qty}</span></div>
+              <div class="order-item-price">${fmt(it.price*it.qty)}</div>
+            </div>`).join('')
+          : '<p class="muted" style="font-size:.85rem">No items in cart.</p>';
+      }
+
+      const subtotal = Cart.total();
+      const shipping = items.length ? 4.99 : 0;
+      const prot     = items.length ? 1.50 : 0;
+      const grand    = subtotal + shipping + prot;
+      const totals   = document.getElementById('co-totals');
+      if (totals) totals.innerHTML = `
+        <div class="order-total-row"><span>Items:</span><span>${fmt(subtotal)}</span></div>
+        <div class="order-total-row"><span>Shipping &amp; handling:</span><span>${fmt(shipping)}</span></div>
+        <div class="order-total-row"><span>Buyer protection:</span><span>${fmt(prot)}</span></div>
+        <div class="order-total-row order-grand"><span>Order total:</span><span>${fmt(grand)}</span></div>`;
+
+      // Payment option toggle
+      document.querySelectorAll('.pay-option').forEach(opt => {
+        opt.querySelector('input[type=radio]').onchange = () => {
+          document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('active'));
+          opt.classList.add('active');
+          const walletFields = document.getElementById('wallet-fields');
+          const cardFields   = document.getElementById('card-fields');
+          if (walletFields) walletFields.classList.toggle('hide', opt.dataset.pay !== 'wallet');
+          if (cardFields)   cardFields.style.display = opt.dataset.pay === 'card' ? '' : 'none';
+        };
+      });
+    };
+
+    const orders = () => {
+      const list = document.getElementById('orders-list');
+      if (!list) return;
+      const statusClass = { pending:'chip-pending', confirmed:'chip-confirmed', dispatched:'chip-dispatch', delivered:'chip-delivered', cancelled:'chip-cancelled' };
+      const steps = ['Pending','Confirmed','Dispatched','Delivered'];
+      const stepIndex = { pending:0, confirmed:1, dispatched:2, delivered:3 };
+
+      list.innerHTML = SAMPLE_ORDERS.map(o=>{
+        const si = stepIndex[o.status] ?? 0;
+        const stepsHtml = steps.map((s,i)=>`
+          <div class="ds-step">
+            <div class="ds-dot ${i<si?'done':i===si?'active':''}">${i<si?'✓':i===si?'●':''}</div>
+            <div class="ds-label">${s}</div>
+          </div>`).join('');
+        const itemsHtml = o.items.map(it=>`
+          <div class="order-item-line">
+            <span class="oi-icon">${it.icon}</span>
+            <div class="oi-info"><strong>${it.name}</strong><span>Qty: ${it.qty} · ${fmt(it.price*it.qty)}</span></div>
+          </div>`).join('');
+        return `
+          <div class="order-card">
+            <div class="order-card-head">
+              <div>
+                <strong>Order ${o.id}</strong>
+                <div style="font-size:.75rem;color:var(--text-light);margin-top:2px">Placed ${o.date}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="chip ${statusClass[o.status]||'chip-pending'}">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span>
+                <strong style="font-size:.9rem">${fmt(o.total)}</strong>
+              </div>
+            </div>
+            <div class="order-card-body">
+              ${itemsHtml}
+              <div class="delivery-steps" style="margin-top:14px">${stepsHtml}</div>
+            </div>
+          </div>`;
+      }).join('');
+    };
+
+    const login = () => {
+      document.querySelectorAll('[data-auth-tab]').forEach(t => {
+        t.onclick = () => {
+          document.querySelectorAll('[data-auth-tab]').forEach(bt=>bt.classList.remove('active'));
+          document.querySelectorAll('.auth-tab-panel').forEach(p=>p.classList.remove('active'));
+          t.classList.add('active');
+          const panel = document.getElementById('auth-panel-'+t.dataset.authTab);
+          if (panel) panel.classList.add('active');
+        };
+      });
+    };
+
+    const render = (page, opts) => {
+      const map = { home, category, product, cart, checkout, orders, login };
+      (map[page] || (() => {}))(opts);
+    };
+
+    return { render };
+  })();
+
+  /* ────────────────────────────────────────────────────────────────────────
+     CHECKOUT LOGIC
+  ──────────────────────────────────────────────────────────────────────── */
+  const CheckoutActions = {
+    placeOrder() {
+      const fname   = document.getElementById('co-fname')?.value.trim();
+      const lname   = document.getElementById('co-lname')?.value.trim();
+      const addr    = document.getElementById('co-addr')?.value.trim();
+      const city    = document.getElementById('co-city')?.value.trim();
+      const country = document.getElementById('co-country')?.value.trim();
+      const phone   = document.getElementById('co-phone')?.value.trim();
+      const errEl   = document.getElementById('co-error');
+
+      if (!fname || !lname || !addr || !city || !country || !phone) {
+        if (errEl) errEl.textContent = 'Please fill in all shipping address fields.';
+        return;
+      }
+      if (!Cart.count()) {
+        if (errEl) errEl.textContent = 'Your cart is empty.';
+        return;
+      }
+      if (errEl) errEl.textContent = '';
+
+      // Simulate order placed
+      const orderId = 'ARH-' + (Math.floor(Math.random()*90000)+10000);
+      Cart.clear();
+      toast(`✅ Order ${orderId} placed! Thank you.`, 'success');
+      Router.navigate('orders');
+    }
+  };
+
+  /* ────────────────────────────────────────────────────────────────────────
+     AUTH LOGIC (demo — no real backend)
+  ──────────────────────────────────────────────────────────────────────── */
+  const AuthActions = {
+    signIn() {
+      const email = document.getElementById('si-email')?.value.trim();
+      const pass  = document.getElementById('si-pass')?.value;
+      if (!email || !pass) { toast('Please enter email and password.','error'); return; }
+      this._success('Welcome back!', email);
+    },
+    register() {
+      const name  = document.getElementById('reg-name')?.value.trim();
+      const email = document.getElementById('reg-email')?.value.trim();
+      const pass  = document.getElementById('reg-pass')?.value;
+      const pass2 = document.getElementById('reg-pass2')?.value;
+      const agree = document.getElementById('reg-agree')?.checked;
+      if (!name||!email||!pass) { toast('Please fill in all fields.','error'); return; }
+      if (pass !== pass2)        { toast('Passwords do not match.','error');    return; }
+      if (!agree)                { toast('Please agree to the terms.','error'); return; }
+      this._success('Account created!', email);
+    },
+    googleSignIn() {
+      toast('Google Sign-In requires backend integration.', '');
+    },
+    _success(title, email) {
+      const panels = document.querySelectorAll('.auth-tab-panel');
+      panels.forEach(p=>{ p.classList.remove('active'); p.style.display='none'; });
+      const s = document.getElementById('auth-panel-success');
+      if (s) { s.style.display='block'; s.classList.add('active'); }
+      const t = document.getElementById('auth-success-title');
+      if (t) t.textContent = title;
+      const m = document.getElementById('auth-success-msg');
+      if (m) m.textContent = `Signed in as ${email}`;
+      toast(`${title} Signed in as ${email}`, 'success');
+    }
+  };
+
+  /* ────────────────────────────────────────────────────────────────────────
+     PUBLIC APP API (called from inline handlers)
+  ──────────────────────────────────────────────────────────────────────── */
+  const App = {
+    checkout: CheckoutActions,
+    auth:     AuthActions,
+
+    addToCart(id) {
+      const p = PRODUCTS.find(pr=>pr.id===id);
+      if (!p) return;
+      Cart.add(p);
+      toast(`🛒 ${p.name} added to cart`, 'success');
+    },
+
+    addToCartWithQty(id) {
+      const p = PRODUCTS.find(pr=>pr.id===id);
+      if (!p) return;
+      const qtyEl = document.querySelector('.qty-val');
+      const qty = qtyEl ? Math.max(1, parseInt(qtyEl.textContent)||1) : 1;
+      Cart.add(p, qty);
+      toast(`🛒 ${p.name} × ${qty} added to cart`, 'success');
+    },
+
+    buyNow(id) {
+      this.addToCart(id);
+      Router.navigate('checkout');
+    },
+
+    cartQty(id, delta) {
+      const it = Cart.get().find(i=>i.id===id);
+      if (it) Cart.setQty(id, it.qty + delta);
+      Renderer.render('cart');
+    },
+
+    cartRemove(id) {
+      Cart.remove(id);
+      Renderer.render('cart');
+    },
+
+    goProduct(id) { Router.navigate('product', {id}); },
+    goCategory(cat, dealer) { Router.navigate('category', {cat}); },
+  };
+
+  /* ────────────────────────────────────────────────────────────────────────
+     SEARCH
+  ──────────────────────────────────────────────────────────────────────── */
+  const initSearch = () => {
+    const run = () => {
+      const q = document.getElementById('global-search')?.value.trim().toLowerCase();
+      if (!q) return;
+      Router.navigate('category');
+      setTimeout(() => {
+        const grid = document.getElementById('listing-grid');
+        if (!grid) return;
+        const results = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.cat.includes(q));
+        grid.innerHTML = results.length
+          ? results.map(p => {
+              const dealer = DEALERS.find(d=>d.id===p.dealer);
+              return `<div class="product-card">
+                <div class="product-img" onclick="App.goProduct(${p.id})">${p.discount?`<span class="discount-badge">-${p.discount}%</span>`:''}<span>${p.icon}</span></div>
+                <div class="product-body" onclick="App.goProduct(${p.id})" style="cursor:pointer"><div class="product-name">${p.name}</div><div class="product-dealer">${dealer?.name||''}</div><div class="product-price">${fmt(p.price)}</div></div>
+                <div class="product-footer"><button class="btn btn-primary btn-sm" onclick="App.addToCart(${p.id})">+ Add to cart</button></div>
+              </div>`;
+            }).join('')
+          : `<div class="empty-state"><div class="big-icon">🔍</div><h3>No results for "${q}"</h3></div>`;
+        const cnt = document.getElementById('listing-count');
+        if (cnt) cnt.textContent = `${results.length} results for "${q}"`;
+      }, 50);
+    };
+    document.getElementById('search-btn')?.addEventListener('click', run);
+    document.getElementById('global-search')?.addEventListener('keydown', e => { if(e.key==='Enter') run(); });
+  };
+
+  /* ────────────────────────────────────────────────────────────────────────
+     INIT
+  ──────────────────────────────────────────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', () => {
+    updateCartBadge();
+    initSearch();
+    Router.init();
+  });
+  </script>
+</body>
+</html>
